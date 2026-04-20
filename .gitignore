@@ -1,0 +1,12 @@
+# User projects — each is its own independent git repo
+projects/
+
+# Registry — machine-local, never committed
+registry.json
+
+# Secrets
+.env
+
+# OS
+.DS_Store
+Thumbs.db

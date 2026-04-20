@@ -1,0 +1,33 @@
+#!/usr/bin/env bash
+# Codi — bash wrapper for Mac and Linux
+# Detects python3 or python, verifies Python 3, then delegates to codi.py
+
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd -P)"
+export CODI_HOME="$(cd "$SCRIPT_DIR/.." && pwd -P)"
+
+# Sanity check
+if [ ! -f "$CODI_HOME/registry.json" ] && [ ! -f "$CODI_HOME/VERSION" ]; then
+  echo "Error: Codi installation not found at $CODI_HOME"
+  echo "Run install.sh to set up Codi."
+  exit 1
+fi
+
+# Detect Python 3
+PYTHON=""
+for cmd in python3 python; do
+  if command -v "$cmd" >/dev/null 2>&1; then
+    ver=$("$cmd" -c "import sys; print(sys.version_info.major)" 2>/dev/null)
+    if [ "$ver" = "3" ]; then
+      PYTHON="$cmd"
+      break
+    fi
+  fi
+done
+
+if [ -z "$PYTHON" ]; then
+  echo "Error: Python 3 not found."
+  echo "Install Python 3: https://www.python.org/downloads"
+  exit 1
+fi
+
+exec "$PYTHON" "$CODI_HOME/bin/codi.py" "$@"

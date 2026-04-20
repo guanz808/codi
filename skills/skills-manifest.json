@@ -1,0 +1,41 @@
+{
+  "version": "1.0.0",
+  "skills": [
+    {
+      "name": "git-github",
+      "files": ["SKILL.md", "branches.md", "commits.md", "github.md", "workflow.md"]
+    },
+    {
+      "name": "test-runner",
+      "files": ["SKILL.md"]
+    },
+    {
+      "name": "linter",
+      "files": ["SKILL.md"]
+    },
+    {
+      "name": "secret-scanner",
+      "files": ["SKILL.md"]
+    },
+    {
+      "name": "dependency-audit",
+      "files": ["SKILL.md"]
+    },
+    {
+      "name": "dependency-updater",
+      "files": ["SKILL.md"]
+    },
+    {
+      "name": "env-manager",
+      "files": ["SKILL.md"]
+    },
+    {
+      "name": "docs-updater",
+      "files": ["SKILL.md"]
+    },
+    {
+      "name": "history-updater",
+      "files": ["SKILL.md"]
+    }
+  ]
+}
